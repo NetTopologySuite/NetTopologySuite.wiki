@@ -1,5 +1,3 @@
-Welcome to the **NetTopologySuite** wiki!
-
 # Introduction
 
 The main goal of this project is to have a .NET GIS solution that is fast and reliable for  the .NET platform.
