@@ -1,4 +1,4 @@
-Welcome to the NetTopologySuite wiki!
+Welcome to the **NetTopologySuite** wiki!
 
 # Introduction
 
