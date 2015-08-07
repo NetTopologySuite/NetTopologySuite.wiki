@@ -10,7 +10,7 @@ Instead, follow these steps:
 1. Check for latest GeoAPI package on NuGet (https://www.nuget.org/packages/GeoAPI)
 1. Open yourself a developer command shell.
 1. Change directories to <NtsClone>\BuildTools
-1. Run msbuild GeoApi.targets /t:UpdateGeoAPIVersion /p:geoAPIVersion=<value from step2>
+1. Run `msbuild GeoApi.targets /t:UpdateGeoAPIVersion /p:geoAPIVersion=<value from step2>`
 
 This should change
 - a bunch of packages.config files
