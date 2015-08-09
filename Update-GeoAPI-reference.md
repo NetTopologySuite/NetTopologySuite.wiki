@@ -6,7 +6,7 @@ Thus we have come up with some **MSBuild** script to update the GeoAPI refernce.
 
 Instead, follow these steps:
 
-1. Install community tasks for MSBuild (https://github.com/loresoft)
+1. Install community tasks for MSBuild (https://github.com/loresoft/msbuildtasks/releases)
 1. Check for latest GeoAPI package on NuGet (https://www.nuget.org/packages/GeoAPI)
 1. Open yourself a developer command shell.
 1. Change directories to <NtsClone>\BuildTools
