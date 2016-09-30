@@ -5,7 +5,7 @@ NetTopologySuite intends to ba a direct port of the [JTS Topology Suite](https:/
 ## Contributions are welcome
 While the core should resemble JTS as closely as possible there are a lot of supporting libraries that add functionality that is not offered by JTS.
 
-You can help this project by enhancing the codebase or providing unit
+You can help this project by enhancing the codebase or providing unit tests.
 
 ###Code contributors should follow the following rules
 * We follow the [capitalization convention of the dotNet Framework](https://msdn.microsoft.com/en-us/library/ms229043(v=vs.110).aspx)
