@@ -13,7 +13,6 @@ You can help this project by enhancing the codebase or providing unit
   * All classes have code documentation.
   * All public or protected methods, functions and properties have sufficient code documentation
 * We document that the code works as expected by providing adequate unit tests.
-  * The unit tests
 
 ### Unit tests
 __TBD__
