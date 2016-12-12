@@ -8,7 +8,7 @@ _"The JTS Topology Suite is an API for modelling and manipulating 2-dimensional 
 
 ## Forum
 
-You can found us on [Google Group](https://groups.google.com/forum/#!forum/nettopologysuite). Feel free to ask for any kind of support or to post suggestions or specific requests.
+You can find us on [Google Group](https://groups.google.com/forum/#!forum/nettopologysuite). Feel free to ask for any kind of support or to post suggestions or specific requests.
 
 ## Latest release
 Latest released version is **NTS 1.13.3**, that matches functionalities of *JTS 1.13* and contains many improvements and bugfix.  You can found the new version in the [NuGet Gallery](https://www.nuget.org/packages/NetTopologySuite). You can also download the compiled code directly from [Google Drive](https://drive.google.com/folderview?id=0B2rsw4ikqmh9ZjNKYTdxU21RWHc&usp=sharing).
