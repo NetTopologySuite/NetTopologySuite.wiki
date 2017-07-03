@@ -14,7 +14,7 @@ You can find us on [Google Group](https://groups.google.com/forum/#!forum/nettop
 Latest released version is **NTS 1.14.0**, that matches functionalities of *JTS 1.14* and contains many improvements and bugfixes.  You can found the new version in the [NuGet Gallery](https://www.nuget.org/packages/NetTopologySuite).
 
 ## CI Status
-See ![TravisCI](https://travis-ci.org/NetTopologySuite)
+See [TravisCI](https://travis-ci.org/NetTopologySuite)
 
 Enjoy using them!
 
