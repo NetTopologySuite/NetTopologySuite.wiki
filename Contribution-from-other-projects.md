@@ -76,7 +76,7 @@ License along with this library; if not, write to the Free Software
 Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 ```
 ***
-## NetTopologySuite.IO.GeoJSON
+## Used by NetTopologySuite.IO.GeoJSON
 **Class/Namespace** : NetTopologySuite.IO.GeoTools
 
 **Original project**: GeoJSON-Net
