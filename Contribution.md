@@ -7,7 +7,7 @@ While the core should resemble JTS as closely as possible there are a lot of sup
 
 You can help this project by enhancing the codebase or providing unit tests.
 
-###Code contributors should follow the following rules
+### Code contributors should follow the following rules
 * We follow the [capitalization convention of the dotNet Framework](https://msdn.microsoft.com/en-us/library/ms229043(v=vs.110).aspx)
 * We document our code
   * All classes have code documentation.
