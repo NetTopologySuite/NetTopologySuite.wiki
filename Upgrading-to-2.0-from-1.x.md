@@ -74,9 +74,24 @@ In 2.0, many of these interfaces were removed, in favor of their corresponding c
 |IGeometryServices|NtsGeometryServices||
 |IGeometryFactory|GeometryFactory||
 |IPrecisionModel|PrecisionModel||
-|IGeometryCollection|GeometryCollection||
 |IGeometry|Geometry||
+|IPoint|Point||
 |ICurve|LineString||
 |ILineString|LineString||
 |ILinearRing|LinearRing||
-|ICoordinateBuffer|N/A|Only used by external packages|
+|ISurface|Polygon||
+|IPolygon|Polygon||
+|IGeometryCollection|GeometryCollection||
+|IMultiPoint|MultiPoint||
+|IMultiCurve|MultiCurve||
+|IMultiLineString|MultiLineString||
+|IMultiSurface|MultiPolygon||
+|IMultiPolygon|MultiPolygon||
+|ICoordinateBuffer|N/A|1|
+|IBufferParameters|BufferParameters||
+|IGeometryIOSettings|N/A|2|
+|IGeometryReader<TSource>|N/A|2|
+|IBinaryGeometryReader|N/A|2|
+|IGeometryWriter<TSink>|N/A|2|
+|IBinaryGeometryWriter|N/A|2|
+|ITextGeometryWriter|N/A|2|
