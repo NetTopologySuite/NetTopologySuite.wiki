@@ -65,6 +65,8 @@ Coordinate instances in NetTopologySuite 1.x always had X, Y, and Z values.
 
 As of 2.0, the base Coordinate class only stores X and Y values.  Subclasses add Z, M, Z+M, and other combinations.
 
+Special note: in JTS, `Coordinates.Create` methods can only return an instance with XY, XYZ, XYM, or XYZM values.  NetTopologySuite will return one of those four if specifically requested, but otherwise, it will return a special internal subclass that can store practically anything, as long as both X and Y are present.
+
 # Interfaces
 1.x had many interfaces (many of which were defined in "`GeoAPI.Core`") that were, effectively, just duplicates of classes.  On the surface, these appear to enable programming against a model that does not depend on any particular implementation, which we all know is a "good thing".
 
@@ -137,3 +139,5 @@ Our solution for NetTopologySuite 2.0 was to completely redesign coordinate sequ
     - `bool TryGetOrdinateIndex(Ordinate ordinate, out int ordinateIndex)` will give you the index of the requested ordinate, or return false if the requested ordinate is absent from the sequence.
     - `int ZOrdinateIndex { get; }` will give the index of the Z ordinate, or -1 if the sequence has only two spatial dimensions.
     - `int MOrdinateIndex { get; }` will give the index of the M ordinate, or -1 if the sequence has no measures.
+
+The main limitation here comes from the JTS compatibility requirement: in order for a `CoordinateSequence` instance to contain a value for, e.g., the 6th spatial dimension and the 4th measure, it will also be considered to contain values for spatial dimensions 1-5 and measures 1-3.
