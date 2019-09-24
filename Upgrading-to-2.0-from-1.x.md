@@ -126,7 +126,7 @@ Our solution for NetTopologySuite 2.0 was to completely redesign coordinate sequ
     - How many of those dimensions are "measures" (i.e., 1 for XYZM / XYM, 0 for XYZ / XY)
 1. Subclasses must also provide implementations of these methods:
     - `Copy()` returns a "deep" copy of the sequence with the same coordinate values
-        - In this context, a "deep" copy just means that modifications to either sequence should not be publicly visible from the other sequence; a fully immutable sequence, for example, may return the original object instance# .
+        - In this context, a "deep" copy just means that modifications to either sequence should not be publicly visible from the other sequence; a fully immutable sequence, for example, may return the original object instances.
     - `GetOrdinate(int index, int ordinateIndex)` gets a value
     - `SetOrdinate(int index, int ordinateIndex, double value)` sets the value
     - `index` refers to the index of the coordinate in the sequence
