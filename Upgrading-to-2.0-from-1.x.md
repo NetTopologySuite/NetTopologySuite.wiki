@@ -1,5 +1,12 @@
 In order to provide a cleaner, simpler experience for users and to better match the functionality of JTS, 2.0 includes many breaking changes that will affect users upgrading from 1.x.
 
+# Entity Framework Core provider support
+Spatial providers for Entity Framework Core 2.x are compatible with NetTopologySuite 1.x packages.
+
+Spatial providers for Entity Framework Core 3.x are compatible with NetTopologySuite 2.x packages.
+
+Upgrading just one or the other will not work; you must upgrade both together.
+
 # Target frameworks
 Throughout the years, NetTopologySuite 1.x targeted many platforms, and until (relatively) late in the 1.x series, it even supported the long obsolete .NET Framework 2.0.  The last 1.x release still even supported .NET Framework 3.5.
 
