@@ -14,7 +14,7 @@ In addition, NetTopologySuite 1.x used multi-targeting to allow it to run on all
 
 All of this caused a (minor) drain on development efforts, and we were still effectively limited to using only the lowest-common-denominator of tools available to us (in essence, .NET Framework 3.5 only, unless there was a compelling benefit to use something that was added in later releases).
 
-Starting with NetTopologySuite 2.0, .NET Standard 2.0 is now the new "least common denominator" that will be supported throughout the entire 2.x series.  See [this table](https://docs.microsoft.com/en-us/dotnet/standard/net-standard#net-implementation-support) for an up-to-date list of platforms that support .NET Standard 2.0; reproduced here, as of 2019-09-24:
+Starting with NetTopologySuite 2.0, .NET Standard 2.0 is now the new "least common denominator" that will be supported throughout the entire 2.x series.  See [this table](https://docs.microsoft.com/en-us/dotnet/standard/net-standard#net-implementation-support) for an up-to-date list of platforms that support .NET Standard 2.0; reproduced here, current as of 2020-01-13:
 1. .NET Framework 4.6.1 thru .NET Framework 4.7.1 (with varying degrees of stress)
 1. .NET Framework 4.7.2+ (mostly smoothly)
 1. .NET Core 2.0 or higher
@@ -81,7 +81,7 @@ In reality, there were few-to-no alternative implementations of these interfaces
 
 These interfaces also had a cost to the development team: because not all .NET Standard 2.0 platforms support C# 8 default interface implementations, every addition to an interface is potentially a breaking change.  Furthermore, because JTS did not use its own interfaces for many of the things we did, there were some cases where NetTopologySuite would cast to one of its classes anyway in order to continue its work.
 
-In 2.0, many of these interfaces were removed, in favor of their corresponding classes.  This table attempts to list the most important ones (as of 2019-09-24, it's a work in progress):
+In 2.0, many of these interfaces were removed, in favor of their corresponding classes.  This table attempts to list the most important ones:
 
 | 1.x Interface | 2.0 Equivalent | Notes |
 |-|-|-|
