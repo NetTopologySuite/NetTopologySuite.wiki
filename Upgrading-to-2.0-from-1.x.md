@@ -148,3 +148,13 @@ Our solution for NetTopologySuite 2.0 was to completely redesign coordinate sequ
     - `int MOrdinateIndex { get; }` will give the index of the M ordinate, or -1 if the sequence has no measures.
 
 The main limitation here comes from the JTS compatibility requirement: in order for a `CoordinateSequence` instance to contain a value for, e.g., the 6th spatial dimension and the 4th measure, it will also be considered to contain values for spatial dimensions 1-5 and measures 1-3.
+
+# NetTopologySuite.Features
+The dependent package `NetTopologySuite.Features` also had some breaking changes to simplify things:
+1. This package no longer supplies types to model the CRS part of the pre-IETF GeoJSON specification.
+1. This package no longer provides an extension method to get an optional "id" attribute value.
+1. `FeatureCollection` now *is a* collection of features (in earlier versions, it *had a* collection of features).
+1. `IAttributesTable.AddAttribute` is now spelled `IAttributesTable.Add`.
+1. `IAttributesTable` now has a `GetOptionalValue(string)` method to retrieve the value of an attribute if it's present, or `null` if the attribute is not present, in one call instead of two.
+1. `AttributesTable` is now backed by a `Dictionary<string, object>` instead of allowing any `IDictionary<string, object>`.
+    -  If you have a `Dictionary<string, object>`, then that instance may still be injected as-is.
