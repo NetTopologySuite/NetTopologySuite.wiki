@@ -4,5 +4,5 @@
 1. Once NuGet.org finishes processing the details, download the new release's package and symbol package from https://www.nuget.org/packages/NetTopologySuite
 1. Create a new release on GitHub for the new version, attaching those two package files you downloaded, detailing what's new in the release.
 1. Regenerate the doc site
-    1. On Windows: run `generate-and-push-docs.cmd` from the root.
+    1. On Windows: run `generate-and-push-docs.cmd` from the root **while on the `master` branch**.
     1. On Linux: still haven't gotten around to writing a proper script for it... just follow that manually for now.
