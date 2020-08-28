@@ -1,3 +1,4 @@
+1. Double-check the version numbers in `src/Directory.Build.props`
 1. Merge to `master`.
     1. I've (@airbreather) been doing it with "`--no-ff`" and "`--no-commit`" so that I can write a special commit message for the release as a whole, but it's not super necessary.  When I do it this way, then I also merge the new commit back to `develop` so that it's never behind `master`.
 1. The CI build will automatically publish the appropriate artifacts to NuGet.org.
