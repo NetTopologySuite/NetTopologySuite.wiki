@@ -152,7 +152,8 @@ The main limitation here comes from the JTS compatibility requirement: in order 
 # NetTopologySuite.Features
 The dependent package `NetTopologySuite.Features` also had some breaking changes to simplify things:
 1. This package no longer supplies types to model the CRS part of the pre-IETF GeoJSON specification.
-1. This package no longer provides an extension method to get an optional "id" attribute value.
+1. ~This package no longer provides an extension method to get an optional "id" attribute value.~
+    - `GetOptionalId` is back in 2.1.0, slightly modified to check for an interface to make this more reliable.
 1. `FeatureCollection` now *is a* collection of features (in earlier versions, it *had a* collection of features).
 1. `IAttributesTable.AddAttribute` is now spelled `IAttributesTable.Add`.
 1. `IAttributesTable` now has a `GetOptionalValue(string)` method to retrieve the value of an attribute if it's present, or `null` if the attribute is not present, in one call instead of two.
