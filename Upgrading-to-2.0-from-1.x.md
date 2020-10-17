@@ -3,7 +3,7 @@ In order to provide a cleaner, simpler experience for users and to better match 
 # Entity Framework Core provider support
 Spatial providers for Entity Framework Core 2.x are compatible with NetTopologySuite 1.x packages.
 
-Spatial providers for Entity Framework Core 3.x are compatible with NetTopologySuite 2.x packages.
+Spatial providers for Entity Framework Core 3.x and above are compatible with NetTopologySuite 2.x packages.
 
 Upgrading just one or the other will not work; you must upgrade both together.
 
