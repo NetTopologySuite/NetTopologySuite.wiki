@@ -3,20 +3,25 @@
 The main goal of this project is to have a .NET GIS solution that is fast and reliable for  the .NET platform.
 **NetTopologySuite** is a direct-port of all the functionalities offered by JTS Topology Suite: _NTS expose JTS in a '.NET way'_, as example using Properties, Indexers etc...
 
-An excerpt from [JTS website](http://sourceforge.net/projects/jts-topo-suite) explains the capabilities of NTS:  
-_"The JTS Topology Suite is an API for modelling and manipulating 2-dimensional linear geometry. It provides numerous geometric predicates and functions. JTS conforms to the Simple Features Specification for SQL published by the Open GIS Consortium."_
+An excerpt from [JTS Topology Suite](https://github.com/locationtech/jts) project site explains the capabilities of NTS:  
+_"The JTS Topology Suite is a Java library for creating and manipulating vector geometry. It also provides a comprehensive set of geometry test cases."_
+
+## Getting Started
+
+Some introductory guidelines can be found on the [Getting Started](GettingStarted) page.
+
+Further in-depth information is available in our [API documentation](http://nettopologysuite.github.io/NetTopologySuite/api/NetTopologySuite.html).
+
 
 ## Forum
 
-You can find us on [Google Group](https://groups.google.com/forum/#!forum/nettopologysuite). Feel free to ask for any kind of support or to post suggestions or specific requests.
+Our **Q&A** Forum is now right [here at github](https://github.com/NetTopologySuite/NetTopologySuite/discussions).
+Feel free to ask for any kind of support or to post suggestions or specific requests.   
+
+You can still find our former **Q&A** forum hosted on [Google Group](https://groups.google.com/forum/#!forum/nettopologysuite). 
 
 ## Latest release
 Latest released version is **NTS 2.1.0**, that matches functionalities of *JTS 1.17.1* and contains many improvements and bugfixes.  You can found the new version in the [NuGet Gallery](https://www.nuget.org/packages/NetTopologySuite).
 
-## CI Status
-See [TravisCI](https://travis-ci.org/NetTopologySuite)
-
 Enjoy using them!
 
-----
-![TeamCity CI](http://www.jetbrains.com/img/banners/Codebetter.png)  
