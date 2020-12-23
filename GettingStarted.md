@@ -234,5 +234,84 @@ assumed intersection matrix correctly describes the relationship.
 var im = geom.Relate(otherGeom);
 bool relate = geom.Relate(otherGeom, im.ToString());
 ```
-### Spatial operations
 
+It is worth noting that for 1:M predicate checks there are utility classes in `NetTopologySuite.Geometries.Prepared` namespace.
+```C#
+var prepGeom = NetTopologySuite.Geometries.Prepared.PreparedGeometryFactory.Prepare(geom);
+foreach (var geomItem in geometries)
+{
+    // instead of 'Intersects' there are also
+    // the other normal predicates except 'Relate',
+    // plus 'ContainsProperly'
+    if (prepGeom.Intersects(geomItem))
+    {
+        // do sth. with geomItem
+    }
+}
+```
+### Spatial operations
+The following examples assume we have a `WKTReader` like
+```C#
+var rdr = new NetTopologySuite.IO.WKTReader();
+```
+##### Intersection
+```C#
+const string wktPoly1 = "POLYGON (10 10, 10 30, 30 30, 30 10, 10 10)";
+const string wktPoly2 = "POLYGON (20 20, 20 40, 40 40, 40 20, 20 0)";
+var poly1 = rdr.Read(wktPoly1);
+var poly2 = rdr.Read(wktPoly2);
+
+// Should be POLYGON ((30 30, 30 20, 20 20, 20 30, 30 30))
+var polyInt = poly1.Intersection(poly2);
+```
+##### Difference
+```C#
+// Should be POLYGON ((10 30, 20 30, 20 20, 30 20, 30 10, 10 10, 10 30))
+var polyDiff = poly1.Difference(poly2);
+
+const string wktLine1 = "LINESTRING (5 15, 15 25, 35 20)";
+const string wktLine2 = "LINESTRING (15 25, 35 20, 40 21)";
+var ln1 = rdr.Read(wktLine1);
+var ln2 = rdr.Read(wktLine2);
+
+// Should be LINESTRING(15 25, 35 20)
+var lnDiff = ln1.Difference(ln2);
+```
+##### SymmetricDifference
+```C#
+// Should be MULTILINESTRING((5 15, 15 25), (35 20, 40 21))
+var lnSymDiff = ln1.SymmetricDifference(ln2);
+```
+##### Union
+```C#
+// Should be POLYGON ((10 30, 20 30, 20 40, 40 40, 40 20, 30 20, 30 10, 10 10, 10 30))
+var polyUnion = poly1.Union(poly2);
+TestContext.WriteLine("polyUnion:\n{0}", polyUnion);
+
+// Should be GEOMETRYCOLLECTION (
+//    POLYGON ((20 30, 20 40, 40 40, 40 21, 40 20, 35 20, 30 20, 30 10, 10 10, 10 20, 10 30, 20 30)),
+//    LINESTRING (5 15, 10 20))
+var allUnion = poly1.Factory.CreateGeometryCollection(
+    new NetTopologySuite.Geometries.Geometry[]
+    {
+        poly1, poly2, ln1, ln2
+    }).Union();
+```
+
+##### Buffer
+```C#
+const string wktPoint = "POINT (15 15)";
+var pt = rdr.Read(wktPoint);
+// Create a buffer around a point with distance of 2d
+var ptBuffer = pt.Buffer(2);
+```
+##### ConvexHull
+```C#
+// Should be POLYGON ((10 10, 30 10, 40 20, 40 40, 20 40, 10 30, 10 10))
+var ch = polyUnion.ConvexHull();
+```
+##### PointOnSurface
+```C#
+var pos = polyUnion.PointOnSurface;
+TestContext.WriteLine("pos:\n{0}", pos);
+```
