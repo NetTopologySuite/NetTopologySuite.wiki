@@ -305,6 +305,14 @@ var pt = rdr.Read(wktPoint);
 // Create a buffer around a point with distance of 2d
 var ptBuffer = pt.Buffer(2);
 ```
+**Note:**   
+Sometimes you will meet invalid geometries (`Geometry.IsValid == false`).
+These will cause issues while further processing them. In most cases you
+will be able to fix this using the _Buffer0_ trick:
+```C#
+geom = geom.Buffer(0);
+```
+
 ##### ConvexHull
 ```C#
 // Should be POLYGON ((10 10, 30 10, 40 20, 40 40, 20 40, 10 30, 10 10))
@@ -313,5 +321,4 @@ var ch = polyUnion.ConvexHull();
 ##### PointOnSurface
 ```C#
 var pos = polyUnion.PointOnSurface;
-TestContext.WriteLine("pos:\n{0}", pos);
 ```
