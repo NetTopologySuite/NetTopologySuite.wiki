@@ -320,5 +320,6 @@ var ch = polyUnion.ConvexHull();
 ```
 ##### PointOnSurface
 ```C#
+// Should be POINT (25 25)
 var pos = polyUnion.PointOnSurface;
 ```
