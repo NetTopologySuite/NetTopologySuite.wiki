@@ -9,8 +9,12 @@ This is done by setting `NtsGeometryServices.Instance` to an instance configured
 NetTopologySuite.NtsGeometryServices.Instance = new NetTopologySuite.NtsGeometryServices(
     NetTopologySuite.Geometries.Implementation.CoordinateArraySequenceFactory.Instance,
     new NetTopologySuite.Geometries.PrecisionModel(1000d),
-    4326,
-    NetTopologySuite.Geometries.GeometryOverlay.NG);
+    4326 /* ,
+    // Note the following arguments are only valid for NTS v2.2
+    // Geometry overlay operation function set to use (Legacy or NG)
+    NetTopologySuite.Geometries.GeometryOverlay.NG,
+    // Coordinate equality comparer to use (CoordinateEqualityComparer or PerOrdinateEqualityComparer)
+    new NetTopologySuite.Geometries.CoordinateEqualityComparer() */);
 ```
 
 This is the most flexible constructor you can use, there are convenient constructors with less options.
