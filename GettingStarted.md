@@ -27,7 +27,7 @@ Property | Value
 `DefaultPrecisionModel` | `NetTopologySuite.Geometries.PrecisionModels.Floating`
 `DefaultSRID` | `-1`
 `GeometryOverlay` | `NetTopologySuite.Geometries.GeometryOverlay.Legacy`
-
+`CoordinateEqualityComparer` | `NetTopologySuite.Geometries.CoordinateEqualityComparer`
 
 ### Creating geometries
 
