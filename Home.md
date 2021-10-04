@@ -21,7 +21,7 @@ Feel free to ask for any kind of support or to post suggestions or specific requ
 You can still find our former **Q&A** forum hosted on [Google Group](https://groups.google.com/forum/#!forum/nettopologysuite). 
 
 ## Latest release
-Latest released version is **NTS 2.1.0**, that matches functionalities of *JTS 1.17.1* and contains many improvements and bugfixes.  You can found the new version in the [NuGet Gallery](https://www.nuget.org/packages/NetTopologySuite).
+Latest released version is **NTS 2.4.0**, that matches functionalities of *JTS 1.18.2* and contains many improvements and bugfixes.  You can found the new version in the [NuGet Gallery](https://www.nuget.org/packages/NetTopologySuite).
 
 Enjoy using them!
 
