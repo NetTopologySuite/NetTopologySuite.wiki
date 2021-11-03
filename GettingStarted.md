@@ -260,8 +260,8 @@ var rdr = new NetTopologySuite.IO.WKTReader();
 ```
 ##### Intersection
 ```C#
-const string wktPoly1 = "POLYGON (10 10, 10 30, 30 30, 30 10, 10 10)";
-const string wktPoly2 = "POLYGON (20 20, 20 40, 40 40, 40 20, 20 0)";
+const string wktPoly1 = "POLYGON ((10 10, 10 30, 30 30, 30 10, 10 10))";
+const string wktPoly2 = "POLYGON ((20 20, 20 40, 40 40, 40 20, 20 20))";
 var poly1 = rdr.Read(wktPoly1);
 var poly2 = rdr.Read(wktPoly2);
 
