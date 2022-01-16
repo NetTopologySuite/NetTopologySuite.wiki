@@ -7,10 +7,15 @@ This is done by setting `NtsGeometryServices.Instance` to an instance configured
 
 ```C#
 NetTopologySuite.NtsGeometryServices.Instance = new NetTopologySuite.NtsGeometryServices(
+    // default CoordinateSequenceFactory
     NetTopologySuite.Geometries.Implementation.CoordinateArraySequenceFactory.Instance,
+    // default precision model
     new NetTopologySuite.Geometries.PrecisionModel(1000d),
-    4326 /* ,
-    // Note the following arguments are only valid for NTS v2.2
+    // default SRID
+    4326, 
+    /********************************************************************
+     * Note: the following arguments are only valid for NTS >= v2.2
+     ********************************************************************/
     // Geometry overlay operation function set to use (Legacy or NG)
     NetTopologySuite.Geometries.GeometryOverlay.NG,
     // Coordinate equality comparer to use (CoordinateEqualityComparer or PerOrdinateEqualityComparer)
@@ -309,13 +314,6 @@ var pt = rdr.Read(wktPoint);
 // Create a buffer around a point with distance of 2d
 var ptBuffer = pt.Buffer(2);
 ```
-**Note:**   
-Sometimes you will meet invalid geometries (`Geometry.IsValid == false`).
-These will cause issues while further processing them. In most cases you
-will be able to fix this using the _Buffer0_ trick:
-```C#
-geom = geom.Buffer(0);
-```
 
 ##### ConvexHull
 ```C#
@@ -326,4 +324,18 @@ var ch = polyUnion.ConvexHull();
 ```C#
 // Should be POINT (25 25)
 var pos = polyUnion.PointOnSurface;
+```
+
+### Invalid Geometries  
+Sometimes you will meet invalid geometries (`Geometry.IsValid == false`).
+These will cause issues while further processing them. Starting with NTS v2.4 you can use `NetTopologySuite.Geometries.Utilities.GeometryFixer` to fix these invalidities.
+```C#
+if (!geom.IsValid)
+    geom = NetTopologySuite.Geometries.Utilities.GeometryFixer.Fix(geom);
+```
+
+In previous versions one option to fix these geometries was to use the _Buffer0_ trick:
+```C#
+if (!geom.IsValid)
+    geom = geom.Buffer(0);
 ```
