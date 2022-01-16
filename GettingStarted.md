@@ -19,7 +19,7 @@ NetTopologySuite.NtsGeometryServices.Instance = new NetTopologySuite.NtsGeometry
     // Geometry overlay operation function set to use (Legacy or NG)
     NetTopologySuite.Geometries.GeometryOverlay.NG,
     // Coordinate equality comparer to use (CoordinateEqualityComparer or PerOrdinateEqualityComparer)
-    new NetTopologySuite.Geometries.CoordinateEqualityComparer() */);
+    new NetTopologySuite.Geometries.CoordinateEqualityComparer());
 ```
 
 This is the most flexible constructor you can use, there are convenient constructors with less options.
