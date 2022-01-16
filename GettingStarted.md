@@ -135,7 +135,7 @@ While all `Geometry` classes are marked with `SerializeableAttribute` using this
 not the preferred way of dealing with persistance.
 
 Out of the box the [`NetTopologySuite`](https://www.nuget.org/packages/NetTopologySuite/) package provides
-reader and writer classes for the Well-known-text (WKT) and `Well-known-binary` format.
+reader and writer classes for the `Well-known-text` (WKT) and `Well-known-binary` (WKB) format.
 
 #### Well-known-text
 ```C#
