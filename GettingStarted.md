@@ -1,5 +1,8 @@
 ## Getting Started
 
+This introduction is also available as jupyter notebook
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/NetTopologySuite/NetTopologySuite.wiki.git/HEAD?labpath=GettingStarted.ipynb)
+
 ### Setting up the environment
 
 To make using NTS a pleasant experience you 1st should set up the environment to your needs.
@@ -152,7 +155,7 @@ string wktOut = wrt.Write(ptAUR);
 wktOut = ptGeom.AsText();
 wktOut = ptGeom.ToString();
 ```
-#### Well-known-binary
+
 ```C#
 byte[] wkb = NetTopologySuite.IO.WKBReader.HexToBytes(
     "01B90B00E0E8640000295C8FC2F5281E40CBA145B6F3BD4A40000000000000F8FF000000000038B540");
@@ -181,7 +184,6 @@ There are seperate packages for reading and writing NetTopologySuite's `Geometry
 
 ### Spatial predicates
 NetTopologySuite's `Geometry` classes support the following predicates as defined in the _OpenGIS® Implementation Standard for Geographic information - Simple feature access - Part 1: Common architecture_.
- 
 
 ##### Equals
 Evaluates to `true` if a geometry is _spatially_ equal to another geometry.
@@ -270,12 +272,12 @@ const string wktPoly2 = "POLYGON ((20 20, 20 40, 40 40, 40 20, 20 20))";
 var poly1 = rdr.Read(wktPoly1);
 var poly2 = rdr.Read(wktPoly2);
 
-// Should be POLYGON ((30 30, 30 20, 20 20, 20 30, 30 30))
+// Should be POLYGON ((20 30, 30 30, 30 20, 20 20, 20 30))
 var polyInt = poly1.Intersection(poly2);
 ```
 ##### Difference
 ```C#
-// Should be POLYGON ((10 30, 20 30, 20 20, 30 20, 30 10, 10 10, 10 30))
+// Should be POLYGON ((10 10, 10 30, 20 30, 20 20, 30 20, 30 10, 10 10))
 var polyDiff = poly1.Difference(poly2);
 
 const string wktLine1 = "LINESTRING (5 15, 15 25, 35 20)";
@@ -293,13 +295,12 @@ var lnSymDiff = ln1.SymmetricDifference(ln2);
 ```
 ##### Union
 ```C#
-// Should be POLYGON ((10 30, 20 30, 20 40, 40 40, 40 20, 30 20, 30 10, 10 10, 10 30))
+// Should be POLYGON ((10 10, 10 30, 20 30, 20 40, 40 40, 40 20, 30 20, 30 10, 10 10))
 var polyUnion = poly1.Union(poly2);
-TestContext.WriteLine("polyUnion:\n{0}", polyUnion);
 
 // Should be GEOMETRYCOLLECTION (
-//    POLYGON ((20 30, 20 40, 40 40, 40 21, 40 20, 35 20, 30 20, 30 10, 10 10, 10 20, 10 30, 20 30)),
-//    LINESTRING (5 15, 10 20))
+//    LINESTRING (5 15, 10 20),
+//    POLYGON ((10 10, 10 20, 10 30, 20 30, 20 40, 40 40, 40 21, 40 20, 35 20, 30 20, 30 10, 10 10)))
 var allUnion = poly1.Factory.CreateGeometryCollection(
     new NetTopologySuite.Geometries.Geometry[]
     {
@@ -326,7 +327,7 @@ var ch = polyUnion.ConvexHull();
 var pos = polyUnion.PointOnSurface;
 ```
 
-### Invalid Geometries  
+### Invalid Geometries
 Sometimes you will meet invalid geometries (`Geometry.IsValid == false`).
 These will cause issues while further processing them. Starting with NTS v2.4 you can use `NetTopologySuite.Geometries.Utilities.GeometryFixer` to fix these invalidities.
 ```C#
