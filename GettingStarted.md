@@ -1,7 +1,7 @@
 ## Getting Started
 
 This introduction is also available as jupyter notebook
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/NetTopologySuite/NetTopologySuite/HEAD?labpath=doc%2FGettingStarted.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/NetTopologySuite/jupyter/HEAD?labpath=GettingStarted.ipynb)
 
 ### Setting up the environment
 
