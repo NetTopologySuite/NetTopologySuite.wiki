@@ -12,6 +12,20 @@ Some introductory guidelines can be found on the [Getting Started](GettingStarte
 
 Further in-depth information is available in our [API documentation](http://nettopologysuite.github.io/NetTopologySuite/api/NetTopologySuite.html).
 
+## Known issues
+* When creating your geometries by using `NetTopologySuite.IO.WKTReader` instantiated by the default constructor, you will get geometries that are built using 3 dimensional coordinates. This might lead to unexected results. To avoid this, instantiate your `WKTReader` using the following syntax:
+  ```C#
+  var reader = NetTopologySuite.IO.WKTReader { IsOldNtsCoordinateSyntaxAllowed = false };
+  ```
+* When debugging your application that targets full .NET Framework you might experience issues with some properties of `Geometry` instances. To prevent this, you need to add the following lines of code to the startup of your application:
+  ```C#
+  #if DEBUG
+      // Assign GeometryFactory.Default to make sure lazy properties are 
+      // properly instantiated and debugging works without exceptions 
+      // see: https://github.com/NetTopologySuite/NetTopologySuite/issues/573
+      var theDefaultFactory = GeometryFactory.Default;
+  #endif
+  ```
 
 ## Forum
 
