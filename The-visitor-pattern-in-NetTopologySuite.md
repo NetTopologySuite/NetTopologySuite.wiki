@@ -198,7 +198,7 @@ public class TransformationFilter : NetTopologySuite.Geometries.IEntireCoordinat
 ```
 To invoke this filter class you need to 
 1. create two `CoordinateSystem`s defined in the ProjNet library and use them to 
-2. create a `CoordinateTransformation" (using a `CoordinateTransformationFactory`). Use that transformation object and 
+2. create a `CoordinateTransformation` (using a `CoordinateTransformationFactory`). Use that transformation object and 
 3. create a `TransformationFilter` and apply it on a `Geometry`
 
 Here is an example:
@@ -353,3 +353,46 @@ public class MauiRenderer : IGeometryFilter
     }
 }
 ```
+To use this `IGeometryFilter` implementation you need to create a `IDrawable` like
+```C#
+using NetTopologySuite.Features;
+using NetTopologySuite.Geometries;
+
+namespace MauiRendererSample.Drawables;
+
+internal class FeaturesDrawable : IDrawable
+{
+    public IList<IFeature> Features { get; set; }
+
+    private Envelope Envelope { 
+        get
+        {
+            var env = new Envelope();
+            var fc = Features;
+            for (int i = 0; i < fc.Count; i++)
+                env.ExpandToInclude(fc[i].Geometry.EnvelopeInternal);
+            return env;
+        }
+    }
+
+    public void Draw(ICanvas canvas, RectF dirtyRect)
+    {
+        var fc = Features;
+        var env = Envelope;
+        var mr = new MauiRenderer.MauiRenderer(canvas, env, dirtyRect, dirtyRect);
+
+        canvas.SaveState();
+        canvas.StrokeColor = Colors.Aqua;
+        canvas.StrokeSize = 1;
+        canvas.FillColor = Colors.Aquamarine;
+
+        for (int i = 0; i < fc.Count; i++) 
+        {
+            mr.Filter(fc[i].Geometry);
+        }
+
+        canvas.RestoreState();
+    }
+}
+```
+and use that as a resource for a `GraphicsView` control.
