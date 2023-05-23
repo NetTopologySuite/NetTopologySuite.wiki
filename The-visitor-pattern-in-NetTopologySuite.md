@@ -231,4 +231,125 @@ geom.Apply(tf);
 // The coordinates of geom are now in the WebMercator
 ```
 ## Maui graphics rendering with `IGeometryFilter`
-ToDo
+```C#
+using Microsoft.Maui.Graphics;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Geometries.Utilities;
+
+using Point = NetTopologySuite.Geometries.Point;
+
+namespace MauiRenderer;
+public class MauiRenderer : IGeometryFilter
+{
+    /// <summary>
+    /// Creates an instance of this class for the given <paramref name="canvas"/>
+    /// </summary>
+    public MauiRenderer(ICanvas canvas, Envelope envelope, RectF canvasSize, RectF invalidRect)
+    {
+        Canvas = canvas;
+
+        double sx = canvasSize.Width / envelope.Width;
+        double sy = canvasSize.Height / envelope.Height;
+        double s = Math.Min(sx, sy);
+        double sex = sx / s;
+        double sey = sy / s;
+
+        var atTranslate = AffineTransformation.TranslationInstance(
+            -(envelope.Centre.X - 0.5 * envelope.Width * sex),
+            -(envelope.Centre.Y + 0.5 * envelope.Height * sey));
+        var atScale = AffineTransformation.ScaleInstance(s, -s);
+
+        Matrix = atTranslate.Compose(atScale);
+    }
+
+    private ICanvas Canvas { get; }
+
+    private AffineTransformation Matrix { get; }
+
+    public PointF ToMauiPoint(CoordinateSequence seq, int idx) {
+        var dst = new Coordinate();
+        Matrix.Transform(seq.GetCoordinate(idx), dst);
+        return new PointF((float)dst.X, (float)dst.Y);
+    }
+
+    public void Filter(Geometry geom)
+    {
+        // Check if there is anything to render
+        if (geom == null || geom.IsEmpty)
+            return;
+
+        // For points invoke renderer
+        if (geom is Point pt)
+        {
+            Render(pt);
+            return;
+        }
+        // For lines invoke renderer
+        if (geom is LineString ls)
+        {
+            Render(ls);
+            return;
+        }
+        // For polygons invoke renderer
+        if (geom is Polygon pg)
+        {
+            Render(pg);
+            return;
+        }
+
+        // Iterate over geometry items
+        for (int i = 0; i < geom.NumGeometries; i++)
+            Filter(geom.GetGeometryN(i));
+    }
+
+    private void Render(Point pt)
+    {
+        var mpt = ToMauiPoint(pt.CoordinateSequence, 0);
+
+        Canvas.FillCircle(mpt, 3);
+        Canvas.DrawCircle(mpt, 3);
+    }
+
+    private void Render(LineString ln)
+    {
+
+        var seq = ln.CoordinateSequence;
+        if (seq.Count == 0) return;
+
+        var linePath = new PathF(ToMauiPoint(seq, 0));
+        for (int i = 1; i < seq.Count; i++)
+        {
+            linePath.LineTo(ToMauiPoint(seq, i));
+        }
+
+        Canvas.DrawPath(linePath);
+    }
+
+    private void Render(Polygon pg)
+    {
+        if (pg.IsEmpty) return;
+
+        var pgPath = new PathF();
+        RenderRing((LinearRing)pg.ExteriorRing, pgPath);
+        for (int i = 0; i < pg.NumInteriorRings; i++)
+            RenderRing((LinearRing)pg.GetInteriorRingN(i), pgPath);
+
+        // Note: You have to have a fill brush assigned to the Canvas
+        Canvas.FillPath(pgPath);
+        Canvas.DrawPath(pgPath);
+    }
+
+    private void RenderRing(LinearRing rg, PathF path)
+    {
+        var seq = rg.CoordinateSequence;
+        if (seq.Count == 0) return;
+
+        path.MoveTo(ToMauiPoint(seq, 0));
+        for (int i = 1; i < seq.Count - 1; i++)
+        {
+            path.LineTo(ToMauiPoint(seq, i));
+        }
+        path.Close();
+    }
+}
+```
