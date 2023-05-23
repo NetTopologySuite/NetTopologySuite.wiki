@@ -122,10 +122,10 @@ public class TransformationFilter : NetTopologySuite.Geometries.IEntireCoordinat
 
         // Create Spans
         var sxy = new Span<ProjNet.Geometries.XY>(xy, 0, sequence.Count);
-        var sx = z == null ? default : new Span<double>(z, 0, sequence.Count);
+        var sz = z == null ? default : new Span<double>(z, 0, sequence.Count);
 
         // Perform transformation
-        _mt.Transform(sxy, sx);
+        _mt.Transform(sxy, sz);
 
         // Set ordinates
         _setOrdinates(xy, z, sequence);
