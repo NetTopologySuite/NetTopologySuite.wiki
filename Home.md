@@ -13,7 +13,7 @@ Some introductory guidelines can be found on the [Getting Started](GettingStarte
 Further in-depth information is available in our [API documentation](http://nettopologysuite.github.io/NetTopologySuite/api/NetTopologySuite.html).
 
 ## Known issues
-* When creating your geometries by using `NetTopologySuite.IO.WKTReader` instantiated by the default constructor, you will get geometries that are built using 3 dimensional coordinates. This might lead to unexected results. To avoid this, instantiate your `WKTReader` using the following syntax:
+* When creating your geometries by using `NetTopologySuite.IO.WKTReader` instantiated by the default constructor, you will get geometries that are built using 3 dimensional coordinates. This might lead to unexpected results. To avoid this, instantiate your `WKTReader` using the following syntax:
   ```C#
   var reader = NetTopologySuite.IO.WKTReader { IsOldNtsCoordinateSyntaxAllowed = false };
   ```
