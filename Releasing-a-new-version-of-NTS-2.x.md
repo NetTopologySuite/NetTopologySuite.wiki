@@ -11,6 +11,7 @@
 1. Regenerate the doc site
    1. On Windows: run `generate-and-push-docs.cmd` from the root **while on the `main` branch**.
    1. On Linux: still haven't gotten around to writing a proper script for it... just follow that manually for now.
+   1. (TODO: flesh this out) the [docfx global tool](https://www.nuget.org/packages/docfx), which is the current version of this thing, actually works perfectly well on Linux.
 
 Then, prepare for development of the next version:
 1. Merge anything back to `develop` that was added to `main` for the release.
